@@ -7,13 +7,7 @@ enum UserAnswer {
 }
 
 fn add_to_log(ans: UserAnswer) -> io::Result<()> {
-    // println!("Will log your response when the database is connected");
     use io::Write;
-
-    // check if there is an entry for today's date
-    // check if the last date is consecutive, if not enter false
-    // create variable for the streak total
-    // if there is none add entry and increment streak total
 
     let exercised = matches!(ans, UserAnswer::Yes);
 
@@ -56,7 +50,7 @@ fn add_to_log(ans: UserAnswer) -> io::Result<()> {
         return Ok(());
     }
 
-    if !is_consecutive {
+    if !is_consecutive && !contents.is_empty() {
         writeln!(file, "break")?
     };
 
@@ -71,7 +65,7 @@ fn main() -> io::Result<()> {
     // Program to track if you have exercised daily
     // Ask user
     // Add answer with date to db
-    // output a response
+    // Output a response
 
     let question = "Have you exercised today?";
     let mut input = String::new();
